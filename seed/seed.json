@@ -1,0 +1,187 @@
+{
+  "collections": [
+    {
+      "id": "recipes",
+      "label": "Recipes",
+      "description": "Recipe collection for the pantry",
+      "fields": [
+        {
+          "id": "title",
+          "label": "Recipe Name",
+          "type": "string",
+          "required": true,
+          "meta": {
+            "help": "The name of your recipe"
+          }
+        },
+        {
+          "id": "description", 
+          "label": "Description",
+          "type": "text",
+          "required": true,
+          "meta": {
+            "help": "Brief description of the recipe"
+          }
+        },
+        {
+          "id": "featured_image",
+          "label": "Featured Image", 
+          "type": "image",
+          "required": false,
+          "meta": {
+            "help": "Main recipe photo"
+          }
+        },
+        {
+          "id": "cook_time",
+          "label": "Cook Time",
+          "type": "string",
+          "required": true,
+          "meta": {
+            "help": "e.g. 30 minutes"
+          }
+        },
+        {
+          "id": "servings",
+          "label": "Servings",
+          "type": "number",
+          "required": true,
+          "meta": {
+            "help": "Number of servings this recipe makes"
+          }
+        },
+        {
+          "id": "difficulty",
+          "label": "Difficulty",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "easy", "label": "Easy" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "hard", "label": "Hard" }
+          ]
+        },
+        {
+          "id": "ingredients",
+          "label": "Ingredients",
+          "type": "blocks",
+          "required": true,
+          "blocks": [
+            {
+              "id": "ingredient",
+              "label": "Ingredient",
+              "fields": [
+                {
+                  "id": "amount",
+                  "label": "Amount",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "id": "unit", 
+                  "label": "Unit",
+                  "type": "string",
+                  "required": false
+                },
+                {
+                  "id": "name",
+                  "label": "Ingredient Name",
+                  "type": "string", 
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "instructions",
+          "label": "Instructions",
+          "type": "blocks",
+          "required": true,
+          "blocks": [
+            {
+              "id": "step",
+              "label": "Instruction Step",
+              "fields": [
+                {
+                  "id": "step_text",
+                  "label": "Step",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tags",
+          "label": "Tags",
+          "type": "array",
+          "required": false,
+          "meta": {
+            "help": "Recipe tags for categorization"
+          }
+        },
+        {
+          "id": "rating",
+          "label": "Rating",
+          "type": "number",
+          "required": false,
+          "meta": {
+            "help": "Recipe rating (1-5)"
+          }
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "collection": "recipes",
+      "data": {
+        "title": "Creamy Garlic Pasta",
+        "description": "Rich and creamy pasta with roasted garlic and herbs",
+        "cook_time": "25 minutes",
+        "servings": 4,
+        "difficulty": "easy",
+        "rating": 4.8,
+        "tags": ["pasta", "garlic", "cream", "italian"],
+        "ingredients": [
+          {
+            "block": "ingredient",
+            "data": { "amount": "1", "unit": "lb", "name": "pasta" }
+          },
+          {
+            "block": "ingredient", 
+            "data": { "amount": "6", "unit": "cloves", "name": "garlic, minced" }
+          },
+          {
+            "block": "ingredient",
+            "data": { "amount": "1", "unit": "cup", "name": "heavy cream" }
+          },
+          {
+            "block": "ingredient",
+            "data": { "amount": "1/2", "unit": "cup", "name": "parmesan cheese" }
+          }
+        ],
+        "instructions": [
+          {
+            "block": "step",
+            "data": { "step_text": "Cook pasta according to package directions" }
+          },
+          {
+            "block": "step", 
+            "data": { "step_text": "Heat olive oil and sauté garlic until fragrant" }
+          },
+          {
+            "block": "step",
+            "data": { "step_text": "Add cream and simmer for 2 minutes" }
+          },
+          {
+            "block": "step",
+            "data": { "step_text": "Toss with pasta and parmesan cheese" }
+          }
+        ]
+      }
+    }
+  ]
+}

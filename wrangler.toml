@@ -1,0 +1,18 @@
+# Pantry Recipe CMS - EmDash + Cloudflare
+name = "pantry-cms"
+compatibility_date = "2024-01-01"
+
+[env.production]
+name = "pantry-cms-prod"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pantry-cms-db"
+database_id = "your-d1-database-id"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "pantry-cms-media"
+
+[env.production.vars]
+# Production environment variables

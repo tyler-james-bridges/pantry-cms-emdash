@@ -1,17 +1,154 @@
 ---
+import Base from "../layouts/Base.astro";
+import RecipeCard from "../components/RecipeCard.astro";
 
+// Sample recipe data for now - will be replaced with EmDash CMS
+const sampleRecipes = [
+  {
+    id: "garlic-pasta",
+    title: "Creamy Garlic Pasta",
+    description: "Rich and creamy pasta with roasted garlic and herbs",
+    cookTime: "25 min",
+    difficulty: "easy",
+    servings: 4,
+    rating: 4.8
+  },
+  {
+    id: "quinoa-bowl",
+    title: "Mediterranean Quinoa Bowl", 
+    description: "Healthy quinoa with fresh vegetables and feta cheese",
+    cookTime: "20 min",
+    difficulty: "easy",
+    servings: 2,
+    rating: 4.6
+  },
+  {
+    id: "thai-curry",
+    title: "Thai Green Curry",
+    description: "Spicy and aromatic curry with fresh vegetables", 
+    cookTime: "35 min",
+    difficulty: "hard",
+    servings: 6,
+    rating: 4.5
+  }
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="🍳 Pantry - Recipe Collection">
+  <div class="container">
+    <header class="hero">
+      <h1>🍳 Pantry</h1>
+      <p>Discover delicious recipes for every occasion</p>
+      <p class="powered-by">Powered by EmDash CMS + Cloudflare</p>
+      <div class="hero-actions">
+        <a href="/recipes" class="btn btn-primary">Browse All Recipes</a>
+        <a href="/_emdash/admin" class="btn btn-secondary">Admin Panel</a>
+      </div>
+    </header>
+
+    <section class="featured-recipes">
+      <h2>Featured Recipes</h2>
+      <div class="recipe-grid">
+        {sampleRecipes.map(recipe => (
+          <RecipeCard {...recipe} />
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 60px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 20px;
+    margin-bottom: 60px;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+  }
+
+  .powered-by {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 2rem !important;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: #ff6b6b;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .featured-recipes h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    color: #333;
+  }
+
+  .recipe-grid {
+    column-count: auto;
+    column-width: 300px;
+    column-gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    
+    .recipe-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+  }
+</style>
